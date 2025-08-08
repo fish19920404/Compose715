@@ -58,6 +58,14 @@ dependencies {
     implementation libs.androidx.material3
     implementation libs.androidx.fragment.ktx
     implementation libs.androidx.constraintlayout
+    implementation libs.leakcanary.android
+    // 添加 retrofit 和 okhttp 依赖
+    implementation libs.retrofit
+    implementation libs.retrofit.gson
+    implementation libs.bundles.retrofit
+    implementation libs.bundles.okhttp
+    implementation libs.bundles.coroutines
+
     testImplementation libs.junit
     androidTestImplementation libs.androidx.junit
     androidTestImplementation libs.androidx.espresso.core
