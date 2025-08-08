@@ -15,6 +15,8 @@ class TestOOMAct : FragmentActivity() {
 
     companion object {
         private const val TAG = "TestOOMAct"
+
+        private var b = 10  // 伴生对象成员
     }
 
     private val bigObjectList = mutableListOf<ByteArray>()
@@ -102,8 +104,19 @@ class TestOOMAct : FragmentActivity() {
         }
     }
 
+    private var a = 10
+
+
+
     private fun updateStatus(text: String) {
         findViewById<TextView>(R.id.tv_status).text = text
+    }
+
+    inner class TestClass {
+        fun setA(code: Int) {
+            a = code
+            b = code
+        }
     }
 
 }

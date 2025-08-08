@@ -3,11 +3,12 @@ package com.example.compose715
 import android.R.attr.button
 import android.content.Intent
 import android.os.Bundle
+import android.os.Looper
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.Toast
+import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.FragmentActivity
-import java.util.concurrent.CountDownLatch
-import kotlin.concurrent.thread
 
 
 class TestMainAct : FragmentActivity() {
@@ -26,6 +27,23 @@ class TestMainAct : FragmentActivity() {
                 e.printStackTrace()
             }
         }
+
+        val frameLayout = FrameLayout(this)
+        addContentView(
+            frameLayout,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+        frameLayout.addView(
+            ComposeView(this).apply {
+                setContent {
+                    Greeting("Android")
+                }
+            }
+        )
+
 
         findViewById<Button>(R.id.btn_test1).setOnClickListener {
 //            startActivity(Intent(this, MainActivity::class.java))
