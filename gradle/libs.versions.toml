@@ -14,6 +14,9 @@ constraintlayout = "2.2.1"
 retrofit = "2.9.0"
 kotlinx-coroutines = "1.6.4"
 okhttp = "4.12.0"
+fresco = "3.6.0"
+rhea-inhouse = "3.0.0"
+rhea-inhouse-noop = "3.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -39,6 +42,9 @@ kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 okhttp-core = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+fresco = { group = "com.facebook.fresco", name = "fresco", version.ref = "fresco" }
+rhea-inhouse = { group = "com.bytedance.btrace", name = "rhea-inhouse", version.ref = "rhea-inhouse" }
+rhea-inhouse-noop = { group = "com.bytedance.btrace", name = "rhea-inhouse-noop", version.ref = "rhea-inhouse-noop" }
 
 [bundles]
 retrofit = ["retrofit", "retrofit-gson"]

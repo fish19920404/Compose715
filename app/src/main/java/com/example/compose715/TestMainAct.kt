@@ -6,11 +6,14 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.compose715.wan.ArticleModule
+import com.facebook.drawee.backends.pipeline.Fresco
+import com.facebook.drawee.view.SimpleDraweeView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -24,6 +27,8 @@ class TestMainAct : FragmentActivity() {
 
     var articleVM = ArticleModule(null)
     lateinit var textView: android.widget.TextView
+    lateinit var imagePic: ImageView
+    lateinit var imagePic1: SimpleDraweeView
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -56,7 +61,10 @@ class TestMainAct : FragmentActivity() {
                 }
             }
         )
+        imagePic = findViewById(R.id.iv_pic)
+        imagePic1 = findViewById(R.id.my_image_view)
 
+        imagePic1.setImageURI("https://akim-oss.aikucun.com/akim-member-aggr-file/6a1786beb19a4a1cc1537921b529be161adb8524_1754543552692_35.png")
 
         findViewById<Button>(R.id.btn_test1).setOnClickListener {
             startActivity(Intent(this, MainActivity::class.java))
@@ -73,12 +81,15 @@ class TestMainAct : FragmentActivity() {
 //            latch.await() // 这
         }
 
+
+
+
         findViewById<Button>(R.id.btn_test2).setOnClickListener {
 //            startActivity(Intent(this, TestOOMAct::class.java))
             Log.i(TAG, "测试结果---- ---- ${Thread.currentThread().name}")
             lifecycleScope.launch {
                 var firstArticle: Article? = null
-                withContext(Dispatchers.IO){
+                withContext(Dispatchers.IO) {
                     Log.i(TAG, "测试结果 222222---- ${Thread.currentThread().name}")
                     val res = WanRetrofitClient.wanApiService.getArticleList(1)
                     res.data?.datas?.get(0)?.let { it1 ->
