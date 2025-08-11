@@ -2,18 +2,29 @@ package com.example.compose715
 
 import Article
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.drawable.Animatable
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import android.view.MotionEvent
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.content.res.FontResourcesParserCompat.FamilyResourceEntry
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.compose715.wan.ArticleModule
 import com.facebook.drawee.backends.pipeline.Fresco
+import com.facebook.drawee.interfaces.DraweeController
+import com.facebook.drawee.interfaces.DraweeHierarchy
 import com.facebook.drawee.view.SimpleDraweeView
+import com.facebook.imagepipeline.common.RotationOptions
+import com.facebook.imagepipeline.request.BasePostprocessor
+import com.facebook.imagepipeline.request.ImageRequest
+import com.facebook.imagepipeline.request.ImageRequestBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -63,6 +74,9 @@ class TestMainAct : FragmentActivity() {
         )
         imagePic = findViewById(R.id.iv_pic)
         imagePic1 = findViewById(R.id.my_image_view)
+
+        val uri =
+            Uri.parse("https://akim-oss.aikucun.com/akim-member-aggr-file/6a1786beb19a4a1cc1537921b529be161adb8524_1754543552692_35.png")
 
         imagePic1.setImageURI("https://akim-oss.aikucun.com/akim-member-aggr-file/6a1786beb19a4a1cc1537921b529be161adb8524_1754543552692_35.png")
 
