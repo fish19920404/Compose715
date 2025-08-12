@@ -39,9 +39,9 @@ class MyApp : Application() {
 
     override fun attachBaseContext(base: Context?) {
         super.attachBaseContext(base)
-        RheaTrace3.init(base)
-        initSdks()
-        latch.await()
+//        RheaTrace3.init(base)
+//        initSdks()
+//        latch.await()
 
         attachTimeStart = SystemClock.uptimeMillis();
         SystemClock.sleep(2000)

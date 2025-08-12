@@ -15,6 +15,8 @@ import androidx.lifecycle.lifecycleScope
 import cn.wzbos.android.rudolph.Rudolph
 import cn.wzbos.android.rudolph.annotations.Extra
 import cn.wzbos.android.rudolph.annotations.Route
+import com.example.compose715.expose.TestExposeAct
+import com.example.compose715.expose.TestExposeActRouter
 import com.example.compose715.wan.ArticleModule
 import com.facebook.drawee.view.SimpleDraweeView
 import kotlinx.coroutines.Dispatchers
@@ -94,8 +96,9 @@ class TestMainAct : FragmentActivity() {
 //            latch.await() // 这
         }
 
-
-
+        findViewById<Button>(R.id.btn_test11).setOnClickListener {
+            TestExposeActRouter.builder().build().execute()
+        }
 
         findViewById<Button>(R.id.btn_test2).setOnClickListener {
 //            startActivity(Intent(this, TestOOMAct::class.java))

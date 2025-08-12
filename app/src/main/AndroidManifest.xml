@@ -40,6 +40,11 @@
             android:name=".TestOOMAct"
             android:exported="true" />
 
+        <activity
+            android:name=".expose.TestExposeAct"
+            android:exported="true" />
+
+
     </application>
 
 </manifest>

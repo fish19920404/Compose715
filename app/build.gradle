@@ -71,6 +71,7 @@ dependencies {
     // 路由框架
     implementation libs.rudolph
     kapt libs.rudolph.compiler
+    implementation libs.androidx.recyclerview
 
     if (enable_btrace == 'true') {
         implementation libs.rhea.inhouse
@@ -86,4 +87,6 @@ dependencies {
     debugImplementation libs.androidx.ui.tooling
     debugImplementation libs.androidx.ui.test.manifest
     debugImplementation libs.leakcanary.android
+
+    implementation project(':track')
 }
