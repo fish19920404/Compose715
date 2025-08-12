@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
 }
 
 android {
@@ -67,6 +68,9 @@ dependencies {
     implementation libs.bundles.coroutines
 
     implementation libs.fresco
+    // 路由框架
+    implementation libs.rudolph
+    kapt libs.rudolph.compiler
 
     if (enable_btrace == 'true') {
         implementation libs.rhea.inhouse

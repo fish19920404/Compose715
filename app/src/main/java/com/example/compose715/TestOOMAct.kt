@@ -1,6 +1,5 @@
 package com.example.compose715
 
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -9,8 +8,11 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
+import cn.wzbos.android.rudolph.annotations.Route
 import kotlin.concurrent.thread
 
+
+@Route(value = "/test/oom")
 class TestOOMAct : FragmentActivity() {
 
     companion object {
@@ -105,7 +107,6 @@ class TestOOMAct : FragmentActivity() {
     }
 
     private var a = 10
-
 
 
     private fun updateStatus(text: String) {

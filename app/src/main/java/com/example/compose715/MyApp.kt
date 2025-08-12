@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
+import cn.wzbos.android.rudolph.Rudolph
 import com.bytedance.rheatrace.RheaTrace3
 import com.facebook.drawee.backends.pipeline.Fresco
 import java.util.concurrent.CountDownLatch
@@ -20,6 +21,7 @@ class MyApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        Rudolph.init(this)
         printApplicationName(this.javaClass.name)
         dumpHeap()
         Fresco.initialize(this)
