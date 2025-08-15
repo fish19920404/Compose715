@@ -88,5 +88,7 @@ dependencies {
     debugImplementation libs.androidx.ui.test.manifest
     debugImplementation libs.leakcanary.android
 
+    implementation 'androidx.startup:startup-runtime:1.2.0'
+
     implementation project(':track')
 }

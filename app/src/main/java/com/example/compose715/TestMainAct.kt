@@ -17,6 +17,10 @@ import cn.wzbos.android.rudolph.annotations.Extra
 import cn.wzbos.android.rudolph.annotations.Route
 import com.example.compose715.expose.TestExposeAct
 import com.example.compose715.expose.TestExposeActRouter
+import com.example.compose715.product.ProductDetailActivity
+import com.example.compose715.product.ProductDetailActivityRouter
+import com.example.compose715.test.TestCenterAct
+import com.example.compose715.test.TestCenterActRouter
 import com.example.compose715.wan.ArticleModule
 import com.facebook.drawee.view.SimpleDraweeView
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +62,10 @@ class TestMainAct : FragmentActivity() {
             }
         }
 
+        findViewById<Button>(R.id.btn_center).setOnClickListener {
+            TestCenterActRouter.builder().build().execute()
+        }
+
         val frameLayout = FrameLayout(this)
         addContentView(
             frameLayout,
@@ -83,7 +91,8 @@ class TestMainAct : FragmentActivity() {
 
         findViewById<Button>(R.id.btn_test1).setOnClickListener {
             Toast.makeText(this, "btn_test1", Toast.LENGTH_SHORT).show()
-            TestOOMActRouter.builder().build().execute()
+//            TestOOMActRouter.builder().build().execute()
+            ProductDetailActivityRouter.builder().build().execute()
 //            val latch = CountDownLatch(1)
 //
 //            // 启动后台线程
@@ -101,7 +110,10 @@ class TestMainAct : FragmentActivity() {
         }
 
         findViewById<Button>(R.id.btn_test2).setOnClickListener {
-//            startActivity(Intent(this, TestOOMAct::class.java))
+            TestOOMActRouter.builder().build().execute()
+        }
+
+        findViewById<Button>(R.id.btn_test2).setOnClickListener {
             Log.i(TAG, "测试结果---- ---- ${Thread.currentThread().name}")
             lifecycleScope.launch {
                 var firstArticle: Article? = null

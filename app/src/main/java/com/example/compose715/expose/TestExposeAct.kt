@@ -1,6 +1,8 @@
 package com.example.compose715.expose
 
+import android.content.Context
 import android.os.Bundle
+import android.print.PrintManager
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
