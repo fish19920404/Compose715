@@ -9,7 +9,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.example.compose715"
+        applicationId "com.example.compose715" // 默认给加了 .keystore  ??
         minSdk 24
         targetSdk 34
         versionCode 1
@@ -21,12 +21,26 @@ android {
         }
     }
 
-    buildTypes {
+    signingConfigs {
         release {
-            minifyEnabled false
+            storeFile file("../release/compose_keyStore.jks")
+            storePassword "fish920411"
+            keyAlias "key0"
+            keyPassword "fish920411"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
