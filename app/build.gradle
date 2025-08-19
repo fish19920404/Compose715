@@ -70,6 +70,7 @@ dependencies {
     implementation libs.fresco
     // 路由框架
     implementation libs.rudolph
+
     kapt libs.rudolph.compiler
     implementation libs.androidx.recyclerview
 
@@ -88,7 +89,6 @@ dependencies {
     debugImplementation libs.androidx.ui.test.manifest
     debugImplementation libs.leakcanary.android
 
-    implementation 'androidx.startup:startup-runtime:1.2.0'
-
     implementation project(':track')
+    implementation project(':startExt')
 }

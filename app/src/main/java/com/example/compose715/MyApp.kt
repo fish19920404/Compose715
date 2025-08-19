@@ -6,6 +6,10 @@ import android.os.SystemClock
 import android.util.Log
 import cn.wzbos.android.rudolph.Rudolph
 import com.bytedance.rheatrace.RheaTrace3
+import com.example.compose715.task.InitBuglyTask
+import com.example.compose715.task.InitJPushTask
+import com.example.compose715.task.InitShareTask
+import com.example.startext.TaskManager
 import com.facebook.drawee.backends.pipeline.Fresco
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -15,7 +19,7 @@ class MyApp : Application() {
     private val executor = Executors.newCachedThreadPool()
     private val latch = CountDownLatch(4)
 
-    companion object{
+    companion object {
         var TAG = "MyApp"
     }
 
@@ -25,11 +29,19 @@ class MyApp : Application() {
         printApplicationName(this.javaClass.name)
         dumpHeap()
         Fresco.initialize(this)
+
+        Log.i(TAG, "************************MyApplication开始执行************************")
+        TaskManager.instance
+            .add(InitBuglyTask()) // 默认添加，并发处理
+            .add(InitJPushTask()) // 等待主线程处理完毕，再进行执行
+            .add(InitShareTask())
+            .start()
+        Log.i(TAG, "************************MyApplication执行完毕************************")
     }
 
     // 在Application类中
     private fun dumpHeap() {
-        Log.i("MyApp", "----dumpHeap")
+//        Log.i("MyApp", "----dumpHeap")
 //        val file = File(externalCacheDir, "oom_heap.hprof")
 //        Debug.dumpHprofData(file.absolutePath)
     }
@@ -43,10 +55,10 @@ class MyApp : Application() {
 //        initSdks()
 //        latch.await()
 
-        attachTimeStart = SystemClock.uptimeMillis();
-        SystemClock.sleep(2000)
-        attachTimeEnd = SystemClock.uptimeMillis();
-        Log.d(TAG, "attachBaseContext time = " + (attachTimeEnd!! - attachTimeStart!!));
+//        attachTimeStart = SystemClock.uptimeMillis();
+//        SystemClock.sleep(2000)
+//        attachTimeEnd = SystemClock.uptimeMillis();
+//        Log.d(TAG, "attachBaseContext time = " + (attachTimeEnd!! - attachTimeStart!!));
     }
 
     private fun initSdks() {

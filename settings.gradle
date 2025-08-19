@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Compose715"
 include ':app'
-include ':track'
+include ':track' // 埋点
+include ':startExt'  // 启动任务
