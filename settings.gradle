@@ -25,3 +25,4 @@ rootProject.name = "Compose715"
 include ':app'
 include ':track' // 埋点
 include ':startExt'  // 启动任务
+include ':my-runtime'
