@@ -5,6 +5,7 @@ import WanRetrofitClient
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -23,6 +24,7 @@ import com.example.compose715.test.TestCenterAct
 import com.example.compose715.test.TestCenterActRouter
 import com.example.compose715.wan.ArticleModule
 import com.facebook.drawee.view.SimpleDraweeView
+import com.tencent.shadow.dynamic.host.EnterCallback
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -106,7 +108,31 @@ class TestMainAct : FragmentActivity() {
         }
 
         findViewById<Button>(R.id.btn_test11).setOnClickListener {
-            TestExposeActRouter.builder().build().execute()
+//            TestExposeActRouter.builder().build().execute()
+
+            // 跳转到插件
+            var pluginManager = PluginApp.getPluginManager()
+            val bundle = Bundle().apply {
+                putString("plugin_path", "/data/local/tmp/plugin-debug.zip")
+                putString("part_key", "my-plugin")
+                putString("activity_class_name", "启动的插件Activity路径")
+                putBundle("extra_to_plugin_bundle", Bundle())
+            }
+            pluginManager.enter(this, 110, Bundle(), object : EnterCallback {
+
+                override fun onShowLoadingView(p0: View?) {
+                    Log.i(TAG, "onShowLoadingView")
+                }
+
+                override fun onCloseLoadingView() {
+                    Log.i(TAG, "onCloseLoadingView")
+                }
+
+                override fun onEnterComplete() {
+                    Log.i(TAG, "onEnterComplete")
+                }
+
+            })
         }
 
         findViewById<Button>(R.id.btn_test2).setOnClickListener {
