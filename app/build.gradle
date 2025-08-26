@@ -1,8 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
+    id 'com.tencent.shadow.plugin'
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.kapt)
 }
+
+
 
 android {
     namespace 'com.example.compose715'
@@ -64,6 +67,10 @@ android {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
     }
+    // 将插件的资源ID分区改为和宿主0x7F不同的值
+    aaptOptions {
+        additionalParameters "--package-id", "0x7E", "--allow-reserved-package-id"
+    }
 
 }
 
@@ -112,4 +119,48 @@ dependencies {
     implementation project(':track')
     implementation project(':startExt')
     implementation "com.tencent.shadow.dynamic:host:$shadow_version"
+    //Shadow Transform后业务代码会有一部分实际引用runtime中的类
+    //如果不以compileOnly方式依赖，会导致其他Transform或者Proguard找不到这些类
+    compileOnly "com.tencent.shadow.core:runtime:$shadow_version"
+
 }
+
+//shadow {
+//    packagePlugin {
+//        pluginTypes {
+//            debug {
+//                loaderApkConfig = new Tuple2('my-loader-debug.apk', ':my-loader:assembleDebug')
+//                runtimeApkConfig = new Tuple2('my-runtime-debug.apk', ':my-runtime:assembleDebug')
+//                pluginApks {
+//                    pluginApk1 {
+//                        businessName = 'sample-plugin'//businessName相同的插件，context获取的Dir是相同的。businessName留空，表示和宿主相同业务，直接使用宿主的Dir。
+//                        partKey = 'sample-plugin'
+//                        buildTask = 'assembleDebug'
+//                        apkPath = 'app/build/outputs/apk/debug/app-debug.apk'
+//                        // hostWhiteList = ["com.tencent.shadow.sample.host.lib"] // 配置允许插件访问宿主的类
+//                    }
+//                }
+//            }
+//
+//            release {
+//                loaderApkConfig = new Tuple2('my-loader-release-unsigned.apk', ':my-loader:assembleRelease')
+//                runtimeApkConfig = new Tuple2('my-runtime-release-unsigned.apk', ':my-runtime:assembleRelease')
+//                pluginApks {
+//                    pluginApk1 {
+//                        businessName = 'demo'
+//                        partKey = 'sample-plugin'
+//                        buildTask = 'assembleRelease'
+//                        apkPath = 'app/build/outputs/apk/release/app-release-unsigned.apk'
+//                        // hostWhiteList = ["com.tencent.shadow.sample.host.lib"] // 配置允许插件访问宿主的类
+//                    }
+//                }
+//            }
+//        }
+//
+//        loaderApkProjectPath = 'my-loader'
+//        runtimeApkProjectPath = 'my-runtime'
+//        version = 4
+//        compactVersion = [1, 2, 3]
+//        uuidNickName = "1.1.5"
+//    }
+//}
